@@ -5022,7 +5022,7 @@
     const avisoColorPalette = normalizeAvisoColorPalette(settings.avisoColorPalette);
     syncToggleButtons('[data-aviso-color-palette]', avisoColorPalette, "avisoColorPalette");
     if (HOST_MODE) {
-      ["#settingsProfileFile", "#settingsAvisoFile", "#settingsAliasFile"].forEach(selector => {
+      ["#settingsProfileFile", "#settingsAliasFile"].forEach(selector => {
         const control = $(selector);
         if (control) control.readOnly = true;
       });
@@ -5646,7 +5646,7 @@
         control instanceof HTMLTextAreaElement)) return "";
     if (control.matches(
       '[type="search"], [type="file"], ' +
-      '#tagTokenSelect, #ruleTemplate'
+      '#tagTokenSelect, #ruleTemplate, #settingsAvisoFile'
     ) || control.closest(".updater-general-group, #runtimeMenu, .page-rail, dialog")) return "";
 
     const profilePanel = control.closest("[data-profile-panel]")?.dataset.profilePanel;
@@ -5899,6 +5899,20 @@
   }
 
   function bindEvents() {
+    function loadAvisoPath() {
+      const path = String($("#settingsAvisoFile")?.value || "").trim();
+      if (!path || pending.resource || path === state.settings.avisoFile) return;
+      if (!HOST_MODE) {
+        showToast("Local paths are available in the native Control Center", "info");
+        return;
+      }
+      if (!confirmResourceReplacement("aviso")) return;
+      const id = postBridge("resource.computer.load", { resource: "aviso", path });
+      if (!id) return;
+      pending.resource = { id, resource: "aviso", source: path, kind: "computer" };
+      armPendingTimeout("resource", id);
+      setStatus("Loading AVISO GeoJSON from the selected path...", "info");
+    }
     document.addEventListener("input", event => {
       if (!editorControlScope(event.target)) return;
       markEditorSectionUnapplied(event.target);
@@ -5908,6 +5922,10 @@
       stageEditorControl(event.target);
     });
     document.addEventListener("change", event => {
+      if (event.target.id === "settingsAvisoFile") {
+        loadAvisoPath();
+        return;
+      }
       // Do not depend on a preceding `input` event. WebView/keyboard/control
       // combinations may emit only `change`; marking here guarantees ARR/DEP
       // checkboxes and every other editor control are staged before Save.
@@ -5915,6 +5933,11 @@
       if (!stageEditorControl(event.target)) {
         revealInvalidEditorControl(event.target);
       }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.target.id !== "settingsAvisoFile" || event.key !== "Enter") return;
+      event.preventDefault();
+      loadAvisoPath();
     });
 
     document.addEventListener("click", event => {
@@ -6485,6 +6508,7 @@
       }
     }
     else if (action === "load-profiles-computer") {
+	  if (pending.resource) return;
 	  if (!confirmResourceReplacement("profiles")) return;
       if (HOST_MODE) {
         postBridge("resource.computer.load", { resource: "profiles" });
@@ -6492,6 +6516,7 @@
       } else $("#profilesFileInput").click();
     }
     else if (action === "load-aviso-computer") {
+	  if (pending.resource) return;
 	  if (!confirmResourceReplacement("aviso")) return;
       if (HOST_MODE) {
         postBridge("resource.computer.load", { resource: "aviso" });
