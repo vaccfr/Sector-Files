@@ -5,99 +5,99 @@ ATIS3:Welcome to France! -> vatsim.fr
 ATIS4:
 PROFILE:LFEE_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_4EH_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_HE_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_HH_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_HN_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_HR_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KD_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KE_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KF_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KH_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KN_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_KR_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_RME_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_RMN_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UB_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UE_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UF_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UH_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UN_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_UR_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_XE_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_XH_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_XR_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFEE_YB_CTR:300:6
 ATIS2:Reims Control - EN/FR
-ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFXX]
+ATIS3:Sector Coverage - map.vatsim.net | CPDLC [LFEE]
 ATIS4:Leave us some feedback! vatsim.fr/fb/VOTRE_CID_ICI
 PROFILE:LFJL_APP:120:5
 ATIS2:Lorraine Approach - EN/FR
