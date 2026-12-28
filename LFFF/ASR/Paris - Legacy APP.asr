@@ -29,6 +29,7 @@ Fixes:ABROM:symbol
 Fixes:ADADA:symbol
 Fixes:AGOPA:symbol
 Fixes:ALIMO:symbol
+Fixes:AMJUS:symbol
 Fixes:ASRUL:symbol
 Fixes:ATREX:symbol
 Fixes:BABOG:symbol
@@ -403,7 +404,6 @@ VORs:PAS:symbol
 VORs:PEL:symbol
 VORs:PGS:symbol
 VORs:POI:symbol
-VORs:PON:symbol
 VORs:PT:symbol
 VORs:RBT:symbol
 VORs:REM:symbol

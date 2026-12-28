@@ -241,7 +241,6 @@ Fixes:VAREK:symbol
 Fixes:VARES:symbol
 Fixes:VEVAR:symbol
 Fixes:VIBUG:symbol
-Fixes:VIFGO:symbol
 Fixes:VOJEL:symbol
 Fixes:XATEL:symbol
 Fixes:ZEBRA:symbol
@@ -266,13 +265,13 @@ Runways:LFKC 18-36:centerline
 Runways:LFKC 18-36:extended centerline 1
 Runways:LFKC 18-36:extended centerline 1 left vectoring
 Runways:LFKC 18-36:extended centerline 1 right vectoring
-Runways:LFKF 05-23:centerline
-Runways:LFKF 05-23:extended centerline 1
-Runways:LFKF 05-23:extended centerline 1 left vectoring
-Runways:LFKF 05-23:extended centerline 1 right vectoring
-Runways:LFKF 05-23:extended centerline 2
-Runways:LFKF 05-23:extended centerline 2 left vectoring
-Runways:LFKF 05-23:extended centerline 2 right vectoring
+Runways:LFKF 04-22:centerline
+Runways:LFKF 04-22:extended centerline 1
+Runways:LFKF 04-22:extended centerline 1 left vectoring
+Runways:LFKF 04-22:extended centerline 1 right vectoring
+Runways:LFKF 04-22:extended centerline 2
+Runways:LFKF 04-22:extended centerline 2 left vectoring
+Runways:LFKF 04-22:extended centerline 2 right vectoring
 Runways:LFKJ 02-20:centerline
 Runways:LFKJ 02-20:extended centerline 1
 Runways:LFKJ 02-20:extended centerline 1 left vectoring
