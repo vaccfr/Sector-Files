@@ -71,6 +71,7 @@ Fixes:ABDUX:symbol
 Fixes:ABLAK:symbol
 Fixes:ADSET:symbol
 Fixes:AGOPA:symbol
+Fixes:AMJUS:symbol
 Fixes:ARDOL:symbol
 Fixes:ASKAN:symbol
 Fixes:ATREX:symbol
@@ -426,13 +427,13 @@ Runways:LFQE 01-19:extended centerline 1 right vectoring
 Runways:LFQE 01-19:extended centerline 2
 Runways:LFQE 01-19:extended centerline 2 left vectoring
 Runways:LFQE 01-19:extended centerline 2 right vectoring
-Runways:LFQP 06-24:centerline
-Runways:LFQP 06-24:extended centerline 1
-Runways:LFQP 06-24:extended centerline 1 left vectoring
-Runways:LFQP 06-24:extended centerline 1 right vectoring
-Runways:LFQP 06-24:extended centerline 2
-Runways:LFQP 06-24:extended centerline 2 left vectoring
-Runways:LFQP 06-24:extended centerline 2 right vectoring
+Runways:LFQP 05-23:centerline
+Runways:LFQP 05-23:extended centerline 1
+Runways:LFQP 05-23:extended centerline 1 left vectoring
+Runways:LFQP 05-23:extended centerline 1 right vectoring
+Runways:LFQP 05-23:extended centerline 2
+Runways:LFQP 05-23:extended centerline 2 left vectoring
+Runways:LFQP 05-23:extended centerline 2 right vectoring
 Runways:LFRH 02-20:centerline
 Runways:LFRH 02-20:extended centerline 2
 Runways:LFRH 02-20:extended centerline 2 left vectoring
@@ -677,7 +678,6 @@ VORs:PIA:symbol
 VORs:PIN:symbol
 VORs:PIS:symbol
 VORs:POI:symbol
-VORs:PON:symbol
 VORs:POS:symbol
 VORs:PPG:symbol
 VORs:PPN:symbol

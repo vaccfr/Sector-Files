@@ -14,6 +14,7 @@ ARTCC low boundary:LFST Strasbourg TMA:
 Fixes:1SB33:symbol
 Fixes:ADOGA:symbol
 Fixes:ALTIK:symbol
+Fixes:AMJUS:symbol
 Fixes:ARPUS:symbol
 Fixes:BERUG:symbol
 Fixes:FLH35:symbol
@@ -155,7 +156,6 @@ VORs:MMD:symbol
 VORs:MOU:symbol
 VORs:NVO:symbol
 VORs:PAS:symbol
-VORs:PON:symbol
 VORs:REM:symbol
 VORs:RLP:symbol
 VORs:RMS:symbol
