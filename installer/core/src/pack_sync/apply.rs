@@ -1,4 +1,5 @@
 use super::plan::{summarize, FileOp, SyncPlan, SyncSummary};
+use super::user_lines;
 use std::fs;
 use std::io;
 use std::path::Path;
@@ -33,6 +34,25 @@ fn apply_one(install_root: &Path, op: &FileOp) -> anyhow::Result<bool> {
             }
             ensure_parent(dst)?;
             atomic_copy(src, dst)?;
+            Ok(true)
+        }
+        FileOp::CopyKeepingLines { src, dst, keys } => {
+            let shipped = fs::read(src)?;
+            let installed = match fs::read(dst) {
+                Ok(bytes) => Some(bytes),
+                Err(e) if e.kind() == io::ErrorKind::NotFound => None,
+                // Overwriting a file we cannot read would lose the user's lines.
+                Err(e) => return Err(e.into()),
+            };
+            let merged = match &installed {
+                Some(installed) => user_lines::merge(&shipped, installed, keys),
+                None => shipped,
+            };
+            if installed.as_ref() == Some(&merged) {
+                return Ok(false);
+            }
+            ensure_parent(dst)?;
+            atomic_write(dst, &merged)?;
             Ok(true)
         }
         FileOp::WriteSector { src, dst, .. } => {

@@ -420,6 +420,91 @@ fn github_only_refresh_updates_installed_areas_without_packages() {
     assert!(!files.iter().any(|f| f.starts_with("LFFM/")), "got: {files:#?}");
 }
 
+/// Lays `shipped` over `installed` at `rel` with a GitHub-only refresh, and
+/// returns the resulting file.
+fn refresh_file(rel: &str, installed: Option<&str>, shipped: &str) -> String {
+    let (_gh_tmp, github_root) = build_fake_github_repo();
+    let install_tmp = TempDir::new().unwrap();
+    let install_root = install_tmp.path();
+    write_file(install_root, "LFBB/ASR/old.asr", "old\n"); // LFBB is installed
+    write_file(&github_root, rel, shipped);
+    if let Some(installed) = installed {
+        write_file(install_root, rel, installed);
+    }
+
+    let inputs = || PlanInputs {
+        github_root: Some(&github_root),
+        gng_roots: &[],
+        install_root,
+        github_short_sha: None,
+        area_source: AreaSource::InstalledOnly,
+    };
+    apply(install_root, &plan(inputs()).unwrap()).unwrap();
+    let result = fs::read_to_string(install_root.join(rel)).unwrap();
+
+    // Refreshing again must not change the file (e.g. duplicate a kept line).
+    apply(install_root, &plan(inputs()).unwrap()).unwrap();
+    assert_eq!(fs::read_to_string(install_root.join(rel)).unwrap(), result);
+    result
+}
+
+#[test]
+fn refresh_keeps_the_selected_screen() {
+    let result = refresh_file(
+        "LFXX/Settings/Screen.txt",
+        Some("m_ShowTitle:0\r\nm_ScreenNumber:1\r\nm_ShowTooltips:0\r\n"),
+        "m_ShowTitle:1\r\nm_ScreenNumber:0\r\nm_ShowTooltips:1\r\n",
+    );
+    // Only the screen number is the user's; the rest follows the pack.
+    assert_eq!(
+        result,
+        "m_ShowTitle:1\r\nm_ScreenNumber:1\r\nm_ShowTooltips:1\r\n"
+    );
+}
+
+#[test]
+fn refresh_keeps_the_pdc_key_the_pack_does_not_ship() {
+    let result = refresh_file(
+        "LFXX/Settings/Plugins.txt",
+        Some("PLUGINS\r\nvSMR:cpdlc_sound:0\r\nvSMR:pdc_key:dpapi:AQ==\r\nEND\r\n"),
+        "PLUGINS\r\nvSMR:cpdlc_sound:1\r\nEND\r\n",
+    );
+    // Entries after END would be outside the block.
+    assert_eq!(
+        result,
+        "PLUGINS\r\nvSMR:cpdlc_sound:1\r\nvSMR:pdc_key:dpapi:AQ==\r\nEND\r\n"
+    );
+}
+
+#[test]
+fn refresh_keeps_the_aviso_palette_of_each_asr() {
+    let asr = "LFBB/ASR/AVISOs/LFBO Blagnac AVISO.asr";
+    let installed = "Geo:old\r\nPLUGIN:vSMR:AvisoColorPalette:custom\r\n";
+
+    // The pack ships its own palette for this ASR.
+    assert_eq!(
+        refresh_file(
+            asr,
+            Some(installed),
+            "Geo:new\r\nPLUGIN:vSMR:AvisoColorPalette:real\r\nPLUGIN:vSMR:FontSize:1\r\n",
+        ),
+        "Geo:new\r\nPLUGIN:vSMR:AvisoColorPalette:custom\r\nPLUGIN:vSMR:FontSize:1\r\n"
+    );
+    // The pack ships none.
+    assert_eq!(
+        refresh_file(asr, Some(installed), "Geo:new\r\n"),
+        "Geo:new\r\nPLUGIN:vSMR:AvisoColorPalette:custom\r\n"
+    );
+}
+
+#[test]
+fn refresh_uses_shipped_settings_when_the_user_has_none() {
+    let shipped = "m_ShowTitle:1\r\nm_ScreenNumber:0\r\n";
+    let rel = "LFXX/Settings/Screen.txt";
+    assert_eq!(refresh_file(rel, None, shipped), shipped);
+    assert_eq!(refresh_file(rel, Some("m_ShowTitle:0\r\n"), shipped), shipped);
+}
+
 #[test]
 fn lfxxn_package_fans_out_to_lfff_and_lfee() {
     let (_gh_tmp, github_root) = build_fake_github_repo();
