@@ -2,6 +2,7 @@ pub mod airac;
 pub mod apply;
 pub mod ownership;
 pub mod plan;
+mod user_lines;
 
 pub use apply::apply;
 pub use plan::{plan, AreaSource, FileOp, PlanInputs, SectorExt, SyncPlan, SyncSummary};

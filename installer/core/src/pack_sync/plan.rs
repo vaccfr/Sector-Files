@@ -12,6 +12,13 @@ pub enum FileOp {
     /// Copy a file from one location to another. Used for the GitHub overlay
     /// and for non-sector GNG files (e.g. ICAO, NavData).
     Copy { src: PathBuf, dst: PathBuf },
+    /// Like `Copy`, but the lines starting with one of `keys` keep the value
+    /// they have in the existing `dst`.
+    CopyKeepingLines {
+        src: PathBuf,
+        dst: PathBuf,
+        keys: &'static [&'static str],
+    },
     /// Move an existing installed sector file to the backup directory before
     /// writing a new one in its place.
     BackupSector { src: PathBuf, dst: PathBuf },
@@ -231,6 +238,7 @@ pub fn plan(inputs: PlanInputs<'_>) -> anyhow::Result<SyncPlan> {
             install_lffm,
             &mut plan,
         );
+        super::user_lines::keep_user_lines(inputs.install_root, &mut plan.ops);
     }
 
     // 2) Plan GNG-source operations across all extracted packages. Sector
