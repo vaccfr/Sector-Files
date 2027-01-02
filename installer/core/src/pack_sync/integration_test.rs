@@ -605,3 +605,81 @@ fn summary_reports_the_firs_the_packages_cover() {
 
     assert_eq!(summary.firs, vec![FirCode::LFBB, FirCode::LFRR]);
 }
+
+/// vSMR keeps user state inside its plugin folder, next to files the repo ships.
+/// One path per protected file or folder.
+const VSMR_USER_FILES: &[&str] = &[
+    "LFXX/Plugins/vSMR/vSMR_Data/config.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/UserData/nested/state.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/profiles.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/profiles_backup.json",
+    "LFXX/Plugins/vSMR/vSMR_Profiles.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/UpdateBaselines/nested/base.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/.update/nested/pending.json",
+    "LFXX/Plugins/vSMR/vSMR_Backups/nested/old.json",
+];
+
+fn assert_sync_preserves_vsmr_user_files(gng_roots: &[PathBuf], area_source: AreaSource) {
+    let (_gh_tmp, github_root) = build_fake_github_repo();
+    let install_tmp = TempDir::new().unwrap();
+    let install_root = install_tmp.path();
+    for rel in VSMR_USER_FILES {
+        write_file(&github_root, rel, "shipped\n");
+        write_file(install_root, rel, "user\n");
+    }
+    write_file(&github_root, "LFXX/Plugins/vSMR/vSMR.dll", "new dll\n");
+    write_file(install_root, "LFXX/Plugins/vSMR/vSMR.dll", "old dll\n");
+
+    let plan = plan(PlanInputs {
+        github_root: Some(&github_root),
+        gng_roots,
+        install_root,
+        github_short_sha: None,
+        area_source,
+    })
+    .unwrap();
+    apply(install_root, &plan).unwrap();
+
+    let overwritten: Vec<_> = VSMR_USER_FILES
+        .iter()
+        .filter(|rel| fs::read_to_string(install_root.join(rel)).unwrap() != "user\n")
+        .collect();
+    assert!(overwritten.is_empty(), "user files overwritten: {overwritten:#?}");
+    // The plugin itself must still update.
+    assert_eq!(
+        fs::read_to_string(install_root.join("LFXX/Plugins/vSMR/vSMR.dll")).unwrap(),
+        "new dll\n"
+    );
+}
+
+#[test]
+fn full_sync_preserves_vsmr_user_files() {
+    let (_gng_tmp, gng_root) = build_fake_gng_package();
+    assert_sync_preserves_vsmr_user_files(&[gng_root], AreaSource::Packages);
+}
+
+#[test]
+fn github_only_refresh_preserves_vsmr_user_files() {
+    assert_sync_preserves_vsmr_user_files(&[], AreaSource::InstalledOnly);
+}
+
+#[test]
+fn missing_vsmr_config_is_installed_from_github() {
+    let (_gh_tmp, github_root) = build_fake_github_repo();
+    let config = "LFXX/Plugins/vSMR/vSMR_Data/config.json";
+    write_file(&github_root, config, "{}\n");
+    let install_tmp = TempDir::new().unwrap();
+    let install_root = install_tmp.path();
+
+    let plan = plan(PlanInputs {
+        github_root: Some(&github_root),
+        gng_roots: &[],
+        install_root,
+        github_short_sha: None,
+        area_source: AreaSource::InstalledOnly,
+    })
+    .unwrap();
+    apply(install_root, &plan).unwrap();
+
+    assert_eq!(fs::read_to_string(install_root.join(config)).unwrap(), "{}\n");
+}

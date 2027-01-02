@@ -1,5 +1,5 @@
 use super::airac::{leading_combined_code, parse_gng_sector_target, LFXXN_CODE};
-use super::ownership::{gng_owned_set, is_gng_owned};
+use super::ownership::{gng_owned_set, is_gng_owned, is_user_owned, user_owned_set};
 use super::{COPYRIGHT_FILE, CURRENT_AIRAC_FILE, SECTORS_SUBPATH, SECTOR_BACKUP_DIRNAME};
 use crate::fir::{AreaCode, FirCode};
 use serde::Serialize;
@@ -348,6 +348,7 @@ fn plan_github_overlay(
     install_lffm: bool,
     plan: &mut SyncPlan,
 ) {
+    let user_set = user_owned_set();
     for entry in WalkDir::new(github_root).into_iter().filter_map(Result::ok) {
         if !entry.file_type().is_file() {
             continue;
@@ -385,9 +386,16 @@ fn plan_github_overlay(
             continue;
         }
 
+        // User state is only ever installed when missing. If we cannot tell
+        // whether it exists, assume it does rather than risk overwriting it.
+        let dst = install_root.join(&rel);
+        if is_user_owned(&user_set, &rel) && dst.try_exists().unwrap_or(true) {
+            continue;
+        }
+
         plan.ops.push(FileOp::Copy {
             src: entry.path().to_path_buf(),
-            dst: install_root.join(&rel),
+            dst,
         });
     }
 }
