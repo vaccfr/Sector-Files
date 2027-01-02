@@ -55,9 +55,32 @@ pub const GNG_OWNED_PATHS: &[&str] = &[
     "LFRR/Settings/VoiceChannels.txt",
 ];
 
+/// Plugin state that belongs to the user once it exists. The GitHub overlay may
+/// install a missing file here, but MUST NOT overwrite an existing one.
+///
+/// Patterns are matched like [`GNG_OWNED_PATHS`].
+pub const USER_OWNED_PATHS: &[&str] = &[
+    "LFXX/Plugins/vSMR/vSMR_Data/config.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/UserData/**",
+    "LFXX/Plugins/vSMR/vSMR_Data/profiles.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/profiles_backup.json",
+    "LFXX/Plugins/vSMR/vSMR_Data/UpdateBaselines/**",
+    "LFXX/Plugins/vSMR/vSMR_Data/.update/**",
+    "LFXX/Plugins/vSMR/vSMR_Profiles.json",
+    "LFXX/Plugins/vSMR/vSMR_Backups/**",
+];
+
 pub fn gng_owned_set() -> GlobSet {
+    build_set(GNG_OWNED_PATHS)
+}
+
+pub fn user_owned_set() -> GlobSet {
+    build_set(USER_OWNED_PATHS)
+}
+
+fn build_set(patterns: &[&str]) -> GlobSet {
     let mut builder = GlobSetBuilder::new();
-    for pattern in GNG_OWNED_PATHS {
+    for pattern in patterns {
         builder.add(Glob::new(pattern).expect("invalid built-in pattern"));
     }
     builder.build().expect("invalid built-in glob set")
@@ -68,6 +91,10 @@ pub fn rel_path_str(path: &Path) -> String {
 }
 
 pub fn is_gng_owned(set: &GlobSet, rel: &Path) -> bool {
+    set.is_match(rel_path_str(rel))
+}
+
+pub fn is_user_owned(set: &GlobSet, rel: &Path) -> bool {
     set.is_match(rel_path_str(rel))
 }
 
